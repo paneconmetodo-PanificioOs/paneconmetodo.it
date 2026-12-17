@@ -55,7 +55,15 @@
   .hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden}
   .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,29,20,.05) 20%,rgba(43,29,20,.55) 55%,rgba(43,29,20,.92))}
-  .hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px;display:grid;grid-template-columns:1fr 340px;gap:0 40px;align-items:end}
+  .hero .wrap > :not(.labcard){grid-column:1;justify-self:start}
+  .labcard{grid-column:2;grid-row:1 / span 4;align-self:end;display:block;text-decoration:none;color:var(--scuro);background:rgba(255,255,255,.96);border-radius:22px;padding:24px;border-top:7px solid var(--basilico);box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .15s}
+  .labcard:hover{transform:translateY(-3px)}
+  .labcard .labtag{display:inline-block;background:#e3f2e8;color:var(--basilico2);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .labcard b{display:block;font-family:Fraunces,serif;font-size:2rem;color:var(--basilico2);margin:10px 0 6px}
+  .labcard span:not(.labtag){display:block;font-size:.98rem;color:var(--testo);margin-bottom:12px}
+  .labcard em{font-style:normal;font-weight:800;color:#fff;background:var(--basilico);display:inline-block;padding:10px 18px;border-radius:999px}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.labcard{grid-column:1;grid-row:auto;margin-top:26px}}
   .pill{display:inline-block;background:var(--miele);color:var(--scuro);font-weight:800;font-size:.8rem;letter-spacing:.14em;padding:7px 14px;border-radius:999px;text-transform:uppercase}
   .hero h1{font-size:clamp(2.5rem,6.5vw,4.6rem);margin:18px 0 12px;max-width:14ch}
   .hero h1 em{font-style:normal;color:var(--miele)}
@@ -121,7 +129,9 @@
   .gal{background:var(--scuro);color:#fff}
   .gal .head h2{color:#fff}.gal .head p{color:#e9d6bd}.gal .eyebrow{color:var(--miele)}
   .mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
-  .mosaico figure{margin:0;position:relative;border-radius:18px;overflow:hidden}
+  .mosaico a{display:block;text-decoration:none}
+  .mosaico figure{margin:0;position:relative;border-radius:18px;overflow:hidden;height:100%}
+  .mosaico a:hover figcaption{background:var(--miele)}
   .mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
   .mosaico figure:hover img{transform:scale(1.06)}
   .mosaico figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,247,234,.95);color:var(--scuro);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
@@ -251,7 +261,7 @@
   <div class="wrap">
     <a class="logo" href="#">PANE CON <span>METODO</span></a>
     <div class="navlinks">
-      <a href="#libri">Libri</a><a href="#manuali">Manuali</a><a href="#mastrolab">MastroLab</a>
+      <a href="#libri">Libri</a><a href="#manuali">Manuali</a><a href="pane/">I nostri pani</a><a href="#mastrolab">MastroLab</a>
       <a class="hot" href="https://paneconmetodo.gumroad.com/l/guida-gratis" rel="noopener">Guida gratis</a>
     </div>
   </div>
@@ -267,6 +277,12 @@
       <a class="btn b-rosso" href="#libri">Scopri i libri →</a>
       <a class="btn b-bianco" href="https://paneconmetodo.gumroad.com/l/guida-gratis" rel="noopener">Guida gratuita</a>
     </div>
+    <a class="labcard" href="https://paneconmetodo-panificioos.github.io/MastroLab/" rel="noopener">
+      <span class="labtag">Per il laboratorio</span>
+      <b>MastroLab</b>
+      <span>Il gestionale pensato da un panettiere: lotti, temperature, lievito madre e foglio del giorno in un'unica app.</span>
+      <em>Prova gratis per 7 giorni →</em>
+    </a>
   </div>
 </header>
 
@@ -348,15 +364,15 @@
     <div class="head">
       <div class="eyebrow">Il nostro pane</div>
       <h2>Dalla madre al forno</h2>
-      <p>Ciabatte, focacce, pagnotte: i prodotti della tradizione italiana, spiegati passo per passo nei libri e nei manuali.</p>
+      <p>Ciabatte, focacce, pagnotte: i prodotti della tradizione italiana. Tocca una foto per aprire la guida, con consigli e ricette presi dai manuali.</p>
     </div>
     <div class="mosaico">
-      <figure class="big"><img src="img/ciabatta.jpg" alt="Ciabatte tagliate con alveolatura aperta" loading="lazy"><figcaption>Ciabatta</figcaption></figure>
-      <figure><img src="img/focaccia.jpg" alt="Focaccia stesa in teglia con le dita" loading="lazy"><figcaption>Focaccia</figcaption></figure>
-      <figure><img src="img/lievito-madre.jpg" alt="Pagnotta di lievito madre su tagliere" loading="lazy"><figcaption>Lievito madre</figcaption></figure>
-      <figure class="wide"><img src="img/pane-pomodorini.jpg" alt="Pane casereccio tagliato con pomodorini colorati" loading="lazy"><figcaption>Pane e pomodorini</figcaption></figure>
-      <figure class="wide"><img src="img/panetti.jpg" alt="Panetti in lievitazione su assi di legno" loading="lazy"><figcaption>Lievitazione</figcaption></figure>
-      <figure class="wide"><img src="img/pagnotta.jpg" alt="Pagnotta rustica con crosta incisa" loading="lazy"><figcaption>Pagnotta</figcaption></figure>
+      <a class="big" href="pane/ciabatta/"><figure><img src="img/ciabatta.jpg" alt="Ciabatte tagliate con alveolatura aperta" loading="lazy"><figcaption>Ciabatta →</figcaption></figure></a>
+      <a href="pane/focaccia/"><figure><img src="img/focaccia.jpg" alt="Focaccia stesa in teglia con le dita" loading="lazy"><figcaption>Focaccia →</figcaption></figure></a>
+      <a href="pane/lievito-madre/"><figure><img src="img/lievito-madre.jpg" alt="Pagnotta di lievito madre su tagliere" loading="lazy"><figcaption>Lievito madre →</figcaption></figure></a>
+      <a class="wide" href="pane/pane-casereccio/"><figure><img src="img/pane-pomodorini.jpg" alt="Pane casereccio tagliato con pomodorini colorati" loading="lazy"><figcaption>Pane casereccio →</figcaption></figure></a>
+      <a class="wide" href="pane/panetti-e-calcoli/"><figure><img src="img/panetti.jpg" alt="Panetti in lievitazione su assi di legno" loading="lazy"><figcaption>Panetti e calcoli →</figcaption></figure></a>
+      <a class="wide" href="pane/pagnotta/"><figure><img src="img/pagnotta.jpg" alt="Pagnotta rustica con crosta incisa" loading="lazy"><figcaption>Pagnotta →</figcaption></figure></a>
     </div>
   </div>
 </section>
