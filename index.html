@@ -19,11 +19,13 @@
 <meta name="google-site-verification" content="yAAEwZ-FyJqKu8yGQAMa4R8VPPG0cCI8-ZbrtLUSpks">
 <meta name="msvalidate.01" content="467786DE40922613B5C4A969E064A504">
 <meta name="theme-color" content="#d9412b">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://paneconmetodo.it/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
   :root{
     --crema:#fff7ea; --carta:#fdebd0; --crosta:#f2a93b; --miele:#ffcf6b;
@@ -34,7 +36,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--crema);color:var(--testo);font-family:"Nunito Sans",Helvetica,Arial,sans-serif;line-height:1.55;font-size:17px}
-  img{max-width:100%;display:block}
+  img{max-width:100%;height:auto;display:block}
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
   h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0}
@@ -48,7 +50,7 @@
   .navlinks{display:flex;gap:6px}
   .navlinks a{text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 12px;border-radius:999px}
   .navlinks a:hover{background:var(--carta)}
-  @media(max-width:720px){.navlinks a:not(.hot){display:none}}
+  @media(max-width:720px){nav .wrap{height:auto;flex-direction:column;align-items:stretch;padding-top:8px;padding-bottom:8px;gap:6px}.navlinks{overflow-x:auto;white-space:nowrap;gap:2px;-webkit-overflow-scrolling:touch}.navlinks a{padding:7px 10px;font-size:.88rem}}
   .navlinks a.hot{background:var(--pomodoro);color:#fff}
 
   /* HERO */
@@ -268,7 +270,7 @@
 </nav>
 
 <header class="hero">
-  <img src="img/hero-forno.jpg" alt="Pagnotte appena sfornate da un forno a legna in mattoni">
+  <img src="img/hero-forno.webp" width="1800" height="1100" alt="Pagnotte appena sfornate da un forno a legna in mattoni">
   <div class="wrap">
     <span class="pill">Panettiere da oltre 20 anni</span>
     <h1>Il pane spiegato <em>semplice</em></h1>
@@ -277,7 +279,7 @@
       <a class="btn b-rosso" href="#libri">Scopri i libri →</a>
       <a class="btn b-bianco" href="https://paneconmetodo.gumroad.com/l/guida-gratis" rel="noopener">Guida gratuita</a>
     </div>
-    <a class="labcard" href="https://paneconmetodo-panificioos.github.io/MastroLab/" rel="noopener">
+    <a class="labcard" href="https://app.paneconmetodo.it/" rel="noopener">
       <span class="labtag">Per il laboratorio</span>
       <b>MastroLab</b>
       <span>Il gestionale pensato da un panettiere: lotti, temperature, lievito madre e foglio del giorno in un'unica app.</span>
@@ -298,11 +300,11 @@
     <div class="head">
       <div class="eyebrow">Su Amazon</div>
       <h2>I libri</h2>
-      <p>In copertina morbida, rigida o in formato Kindle. Spedizione Amazon, anche in tempo per Natale.</p>
+      <p>In copertina morbida, rigida o in formato Kindle, con spedizione Amazon. Il Kindle arriva subito: è un regalo dell'ultimo minuto.</p>
     </div>
     <div class="grid2">
       <a class="libro" href="https://www.amazon.it/dp/B0HWF2F742" rel="noopener">
-        <img src="img/pane-con-metodo.jpg" alt="Copertina del libro Pane con metodo">
+        <img src="img/pane-con-metodo.webp" width="600" height="900" alt="Copertina del libro Pane con metodo">
         <div>
           <h3>Pane con metodo</h3>
           <p>Farina, calcoli, prefermenti, idratazione, freddo e cottura: il manuale pratico per casa e laboratorio.</p>
@@ -311,7 +313,7 @@
         </div>
       </a>
       <a class="libro" href="https://www.amazon.it/dp/B0HWGKG12D" rel="noopener">
-        <img src="img/tecnologia-panificazione.jpg" alt="Copertina del libro Tecnologia della panificazione moderna">
+        <img src="img/tecnologia-panificazione.webp" width="600" height="960" alt="Copertina del libro Tecnologia della panificazione moderna">
         <div>
           <h3>Tecnologia della panificazione moderna</h3>
           <p>Capire e governare i processi: ingredienti, temperature, fermentazione, freddo, cottura e difetti.</p>
@@ -336,11 +338,11 @@
           <h3>La collana completa · 6 manuali</h3>
           <div class="prezzo">49 €<s>72 €</s></div>
         </div>
-        <img src="img/collana.jpg" alt="I sei volumi della collana Pane con Metodo">
+        <img src="img/collana.webp" width="1280" height="720" alt="I sei volumi della collana Pane con Metodo">
         <a class="btn b-oro" href="https://paneconmetodo.gumroad.com/l/collana-completa" rel="noopener">Prendi la collana →</a>
       </div>
       <a class="guida" href="https://paneconmetodo.gumroad.com/l/guida-gratis" rel="noopener">
-        <img src="img/guida.jpg" alt="Guida gratuita I 5 errori del pane fatto in casa">
+        <img src="img/guida.webp" width="600" height="848" alt="Guida gratuita I 5 errori del pane fatto in casa">
         <div>
           <h3>Guida gratuita</h3>
           <p>I 5 errori che rovinano il pane fatto in casa, e come sistemarli.</p>
@@ -367,19 +369,19 @@
       <p>Ciabatte, focacce, pagnotte: i prodotti della tradizione italiana. Tocca una foto per aprire la guida, con consigli e ricette presi dai manuali.</p>
     </div>
     <div class="mosaico">
-      <a class="big" href="pane/ciabatta/"><figure><img src="img/ciabatta.jpg" alt="Ciabatte tagliate con alveolatura aperta" loading="lazy"><figcaption>Ciabatta →</figcaption></figure></a>
-      <a href="pane/focaccia/"><figure><img src="img/focaccia.jpg" alt="Focaccia stesa in teglia con le dita" loading="lazy"><figcaption>Focaccia →</figcaption></figure></a>
-      <a href="pane/lievito-madre/"><figure><img src="img/lievito-madre.jpg" alt="Pagnotta di lievito madre su tagliere" loading="lazy"><figcaption>Lievito madre →</figcaption></figure></a>
-      <a class="wide" href="pane/pane-casereccio/"><figure><img src="img/pane-pomodorini.jpg" alt="Pane casereccio tagliato con pomodorini colorati" loading="lazy"><figcaption>Pane casereccio →</figcaption></figure></a>
-      <a class="wide" href="pane/panetti-e-calcoli/"><figure><img src="img/panetti.jpg" alt="Panetti in lievitazione su assi di legno" loading="lazy"><figcaption>Panetti e calcoli →</figcaption></figure></a>
-      <a class="wide" href="pane/pagnotta/"><figure><img src="img/pagnotta.jpg" alt="Pagnotta rustica con crosta incisa" loading="lazy"><figcaption>Pagnotta →</figcaption></figure></a>
+      <a class="big" href="pane/ciabatta/"><figure><img src="img/ciabatta.webp" width="900" height="900" alt="Ciabatte tagliate con alveolatura aperta" loading="lazy"><figcaption>Ciabatta →</figcaption></figure></a>
+      <a href="pane/focaccia/"><figure><img src="img/focaccia.webp" width="900" height="900" alt="Focaccia stesa in teglia con le dita" loading="lazy"><figcaption>Focaccia →</figcaption></figure></a>
+      <a href="pane/lievito-madre/"><figure><img src="img/lievito-madre.webp" width="900" height="900" alt="Pagnotta di lievito madre su tagliere" loading="lazy"><figcaption>Lievito madre →</figcaption></figure></a>
+      <a class="wide" href="pane/pane-casereccio/"><figure><img src="img/pane-pomodorini.webp" width="900" height="900" alt="Pane casereccio tagliato con pomodorini colorati" loading="lazy"><figcaption>Pane casereccio →</figcaption></figure></a>
+      <a class="wide" href="pane/panetti-e-calcoli/"><figure><img src="img/panetti.webp" width="900" height="900" alt="Panetti in lievitazione su assi di legno" loading="lazy"><figcaption>Panetti e calcoli →</figcaption></figure></a>
+      <a class="wide" href="pane/pagnotta/"><figure><img src="img/pagnotta.webp" width="900" height="900" alt="Pagnotta rustica con crosta incisa" loading="lazy"><figcaption>Pagnotta →</figcaption></figure></a>
     </div>
   </div>
 </section>
 
 <section class="lab" id="mastrolab">
   <div class="wrap labbox">
-    <img src="img/forno-lab.jpg" alt="Pani che cuociono in un forno da laboratorio" loading="lazy">
+    <img src="img/forno-lab.webp" width="1200" height="700" alt="Pani che cuociono in un forno da laboratorio" loading="lazy">
     <div>
       <div class="eyebrow" style="color:var(--basilico)">Per il laboratorio</div>
       <h2>MastroLab</h2>
@@ -389,7 +391,7 @@
         <li>Il foglio del giorno pronto in un attimo</li>
         <li>Da telefono, tablet o PC</li>
       </ul>
-      <a class="btn b-verde" href="https://paneconmetodo-panificioos.github.io/MastroLab/" rel="noopener">Prova gratis per 7 giorni →</a>
+      <a class="btn b-verde" href="https://app.paneconmetodo.it/" rel="noopener">Prova gratis per 7 giorni →</a>
     </div>
   </div>
 </section>
@@ -408,7 +410,7 @@
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Ivan Caligiuri · Pane con Metodo<br>Scrivici: <a href="mailto:info@paneconmetodo.it">info@paneconmetodo.it</a></div>
+    <div>© 2026 Ivan Caligiuri · Pane con Metodo<br>Scrivici: <a href="mailto:info@paneconmetodo.it">info@paneconmetodo.it</a> · <a href="/privacy/">Privacy</a></div>
     <div class="soc">
       <a href="https://www.instagram.com/paneconmetodo/" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@paneconmetodo" rel="noopener">TikTok</a>

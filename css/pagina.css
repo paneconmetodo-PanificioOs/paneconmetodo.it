@@ -5,7 +5,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--crema);color:var(--testo);font-family:"Nunito Sans",Helvetica,Arial,sans-serif;line-height:1.65;font-size:18px}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:var(--pomodoro)}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;color:var(--scuro)}
 .tricolore{height:7px;background:linear-gradient(90deg,var(--basilico) 0 33.3%,#fff 33.3% 66.6%,var(--pomodoro) 66.6%)}
@@ -15,7 +15,7 @@ nav .in{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:c
 .logo span{color:var(--pomodoro)}
 nav .links a{text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 12px;border-radius:999px;color:var(--scuro)}
 nav .links a.hot{background:var(--pomodoro);color:#fff}
-@media(max-width:640px){nav .links a:not(.hot){display:none}}
+@media(max-width:720px){nav .in{height:auto;flex-direction:column;align-items:stretch;padding-top:8px;padding-bottom:8px;gap:6px}nav .links{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}nav .links a{padding:7px 10px;font-size:.88rem}}
 .hero{position:relative;min-height:52vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,29,20,.1) 25%,rgba(43,29,20,.88))}
