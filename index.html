@@ -175,7 +175,12 @@
    "@id": "https://paneconmetodo.it/#org",
    "name": "Pane con Metodo",
    "url": "https://paneconmetodo.it/",
-   "logo": "https://paneconmetodo.it/favicon.svg",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://paneconmetodo.it/logo.png",
+    "width": 512,
+    "height": 512
+   },
    "email": "info@paneconmetodo.it",
    "founder": {
     "@id": "https://paneconmetodo.it/#ivan"
@@ -183,7 +188,7 @@
    "sameAs": [
     "https://www.instagram.com/paneconmetodo/",
     "https://www.tiktok.com/@paneconmetodo",
-  "https://www.facebook.com/profile.php?id=61597262456865",
+    "https://www.facebook.com/profile.php?id=61597262456865",
     "https://paneconmetodo.gumroad.com/"
    ]
   },
@@ -243,15 +248,56 @@
    "name": "Collana Pane con Metodo · 6 manuali PDF",
    "image": "https://paneconmetodo.it/img/collana.jpg",
    "brand": {
-    "@id": "https://paneconmetodo.it/#org"
+    "@type": "Brand",
+    "name": "Pane con Metodo"
    },
    "offers": {
     "@type": "Offer",
     "price": "49.00",
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock",
-    "url": "https://paneconmetodo.gumroad.com/l/collana-completa"
-   }
+    "url": "https://paneconmetodo.gumroad.com/l/collana-completa",
+    "priceValidUntil": "2027-12-31",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+     "@type": "Organization",
+     "name": "Pane con Metodo"
+    },
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": "0",
+      "currency": "EUR"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "IT"
+     },
+     "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 0,
+       "unitCode": "DAY"
+      },
+      "transitTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 0,
+       "unitCode": "DAY"
+      }
+     }
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "IT",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+   },
+   "description": "I 6 manuali PDF di Pane con Metodo: lievito madre, alta idratazione, fermentazione a freddo, farine, percentuali del panettiere, cottura e vapore.",
+   "sku": "PCM-COLLANA-6"
   }
  ]
 }
