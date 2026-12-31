@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#070c12">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://mivjqyydunuozxhlhhff.supabase.co; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Pannello</title><link rel="icon" href="/favicon.svg">
+<style>
+:root{color-scheme:dark;--fondo:#070c12;--piano:#0d151e;--alto:#14202c;--riga:#20303f;--testo:#e2edf5;--quieto:#9bb0c1;--luce:#4ad4f5;--su:#45dba0;--giu:#ff8576;--oro:#ffc55c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--testo);font:16px/1.45 "Segoe UI",Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:max(12px,env(safe-area-inset-top)) 12px max(28px,env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto;display:grid;gap:12px}h1{font-size:18px;margin:0}h2{font-size:15px;margin:0 0 8px;font-weight:600}p{margin:0}
+.p{background:var(--piano);border:1px solid var(--riga);border-radius:12px;padding:14px;min-width:0}.q{color:var(--quieto)}.su{color:var(--su)}.giu{color:var(--giu)}small,.pic{font-size:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}#agg{font-size:14px;color:var(--quieto)}
+#vecchio{border:2px solid var(--giu);background:#2a1210;color:#ffd7d1}#vecchio b{display:block;font-size:18px}
+#avvisi{border-color:var(--oro)}#avvisi p{padding:3px 0}
+#saldo{font-size:44px;font-weight:650;line-height:1.1}.due{display:grid;grid-template-columns:1fr 1fr;gap:12px}.due b,.tre b{display:block;font-size:21px}
+.tre{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}svg{display:block;width:100%;height:150px;margin-top:10px}svg text{fill:var(--quieto);font-size:12px}
+.old .num{opacity:.7}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{font:inherit;color:var(--testo);background:var(--alto);border:1px solid var(--riga);border-radius:9px;min-height:46px;padding:6px 4px;cursor:pointer}button[aria-pressed=true]{background:#12384a;border-color:var(--luce)}button:focus-visible,input:focus-visible{outline:2px solid var(--luce);outline-offset:2px}
+.r{padding:11px 0;border-top:1px solid var(--riga);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px}.r:first-child{border-top:0}.r>:nth-child(2n){text-align:right}.r b{font-size:17px}.r .pic{color:var(--quieto)}.r .su{color:var(--su)}.r .giu{color:var(--giu)}
+.ev{display:block}.ev .pic{display:block}
+input{font:inherit;font-size:18px;width:100%;background:var(--fondo);color:var(--testo);border:1px solid var(--riga);border-radius:9px;padding:12px;margin:10px 0}.vai{width:100%;background:var(--luce);border-color:var(--luce);color:#04222b;font-weight:650}#err{color:var(--giu);min-height:1.5em;margin-top:8px}
+#esci{min-height:40px;padding:4px 14px}
+</style></head><body><main>
+<form id="porta" class="p" hidden><h1>Pannello</h1><p class="q">Inserisci la password che hai scelto sul PC.</p><label for="pw" hidden>Password</label><input id="pw" type="password" autocomplete="current-password" aria-label="Password" required><button class="vai">Entra</button><p id="err" role="alert"></p></form>
+<div id="tutto" hidden style="display:grid;gap:12px">
+<header><div><h1>Motore reale</h1><div id="agg">Carico</div></div><button id="esci">Esci</button></header>
+<section id="vecchio" class="p" role="alert" hidden></section><section id="avvisi" class="p" hidden></section>
+<section class="p"><h2 class="q">Saldo</h2><div id="saldo" class="num"></div><div id="var" class="num"></div><svg id="svg" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Andamento del saldo"></svg><div class="pic q" id="sotto"></div></section>
+<section class="due"><div class="p" id="buy"></div><div class="p" id="sell"></div></section>
+<section class="p"><h2>Conto</h2><div class="tre num" id="conto"></div></section>
+<nav id="menu"></nav><section class="p num" id="corpo"></section>
+<p class="pic q">Solo da vedere: da qui non si chiude e non si modifica niente. Per agire usa il pannello sul PC o l'app OKX.</p></div></main>
+<script>
+const URL_="https://mivjqyydunuozxhlhhff.supabase.co/functions/v1/pannello",$=s=>document.querySelector(s),VECCHIO=600;let D,R,vista="BUY",err=0;
+const nf=(x,d=2)=>Number(x).toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d}),sg=(x,d=2)=>{const a=nf(Math.abs(x),d);return(/[1-9]/.test(a)?(x>0?"+":"-"):"")+a},co=x=>x>0?"su":x<0?"giu":"";
+const quando=t=>new Date(t*1000).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+function el(t,x,c,...f){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;e.append(...f);return e}
+const get=()=>{try{return localStorage.getItem("pannello")||""}catch{return window._s||""}},set=x=>{window._s=x;try{x?localStorage.setItem("pannello",x):localStorage.removeItem("pannello")}catch{}};
+async function chiedi(c){const r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"application/json","X-Sessione":get()},body:JSON.stringify(c),cache:"no-store",credentials:"omit"});return[r.status,await r.json().catch(()=>({}))]}
+function porta(){D=R=null;$("#tutto").hidden=true;$("#tutto").style.display="none";$("#porta").hidden=false}
+$("#porta").onsubmit=async e=>{e.preventDefault();const b=$(".vai");b.disabled=true;$("#err").textContent="";try{const[s,r]=await chiedi({azione:"entra",password:$("#pw").value});if(s==200){$("#pw").value="";set(r.sessione);await leggi()}else $("#err").textContent=s==429?"Troppi tentativi. Riprova fra 15 minuti.":r.errore=="password non ancora scelta"?"La password non è ancora stata scelta sul PC.":s==403?"Password sbagliata.":"Il server non risponde bene. Riprova."}catch{$("#err").textContent="Nessuna connessione."}b.disabled=false};
+$("#esci").onclick=async()=>{try{await chiedi({azione:"esci"})}catch{}set("");porta()};
+async function leggi(){if(!get())return porta();try{const[s,r]=await chiedi({azione:"leggi"});if(s==401){set("");return porta()}if(s!=200)throw 0;R=r;R.scarto=Date.now()/1000-r.ora;D=r.dati;err=0}catch{err=1}mostra()}
+function blocco(id,lato){const P=D.posizioni.filter(p=>p.lato==lato),u=P.reduce((a,p)=>a+p.utile,0),v=P.reduce((a,p)=>a+p.valore,0),m=v/D.leva;$(id).replaceChildren(el("h2",lato+" aperti"),el("b",sg(u)+" $","num "+co(u)),el("div",m?sg(u/m*100,1)+"% sul margine":"nessuno","pic num "+co(u)),el("div","Valore "+nf(v)+" $","pic q num"))}
+function dato(t,v,s){return el("div",null,"",el("span",t,"pic q"),el("b",v),...(s?[el("span",s,"pic q")]:[]))}
+function grafico(){const s=$("#svg"),N="http://www.w3.org/2000/svg",C=D.curva,mk=(t,o,x)=>{const e=document.createElementNS(N,t);for(const k in o)e.setAttribute(k,o[k]);if(x)e.textContent=x;return e};s.replaceChildren();if(C.length<2)return;const V=C.map(c=>c[1]).concat(D.iniziale),a=Math.min(...V),b=Math.max(...V),z=(b-a)||1,t0=C[0][0],t1=C.at(-1)[0],X=t=>(t-t0)/((t1-t0)||1)*600,Y=v=>140-(v-a)/z*130;s.append(mk("line",{x1:0,x2:600,y1:Y(D.iniziale),y2:Y(D.iniziale),stroke:"#5d7182","stroke-dasharray":"6 6","vector-effect":"non-scaling-stroke"}),mk("polyline",{points:C.map(c=>X(c[0]).toFixed(1)+","+Y(c[1]).toFixed(1)).join(" "),fill:"none",stroke:"#4ad4f5","stroke-width":2,"vector-effect":"non-scaling-stroke"}));$("#sotto").textContent=`Da ${quando(t0)}. Minimo ${nf(Math.min(...C.map(c=>c[1])))} $, massimo ${nf(Math.max(...C.map(c=>c[1])))} $. Tratteggio: partenza a ${nf(D.iniziale,0)} $.`}
+function corpo(){const c=$("#corpo");let F;if(vista=="BUY"||vista=="SELL")F=D.posizioni.filter(p=>p.lato==vista).map(p=>el("div",null,"r",el("b",p.moneta),el("b",sg(p.utile)+" $",co(p.utile)),el("span",`Valore ${nf(p.valore)} $, margine ${nf(p.margine)} $`,"pic"),el("span",sg(p.p_margine,1)+"% sul margine","pic "+co(p.utile)),el("span",p.senza_sl?"MANCA LO SL SU OKX":`SL a ${sg(p.sl,1)}%`+(p.tp!=null?`, TP a ${sg(p.tp,1)}%`:""),"pic"+(p.senza_sl?" giu":"")),el("span",sg(p.p_prezzo,1)+"% sul prezzo","pic")));
+else if(vista=="Chiuse")F=D.operazioni.map(o=>el("div",null,"r",el("b",o.moneta+" "+o.lato),el("b",sg(o.netto)+" $",co(o.netto)),el("span",quando(o.chiusa),"pic"),el("span",o.motivo,"pic")));else F=D.eventi.map(e=>el("div",null,"r ev",el("span",quando(e[0]),"pic"),el("span",e[1])));
+if(vista=="Chiuse"&&F.length)F.unshift(el("p",`${D.chiuse} chiusure, ${D.vinte} in guadagno. TP ${D.tp}, SL ${D.sl}. Importi netti dai costi.`,"pic q"));c.replaceChildren(...(F.length?F:[el("p","Ancora niente qui.","q")]))}
+function mostra(){$("#porta").hidden=true;$("#tutto").hidden=false;$("#tutto").style.display="grid";const w=$("#vecchio");if(!D){$("#agg").textContent="";w.hidden=false;w.replaceChildren(el("b",err?"Nessuna connessione":"Nessun dato ricevuto"),el("span",err?"Controlla internet sul telefono.":"Il PC non ha ancora inviato niente."));return}
+const n=Date.now()/1000-R.scarto,arr=n-R.ricevuto,let_=n-R.letto,cic=n-(D.ciclo||0),ore=x=>x<5400?Math.max(1,Math.round(x/60))+" minuti":x<172800?Math.round(x/3600)+" ore":Math.round(x/86400)+" giorni";
+let t=null;if(err)t=["Nessuna connessione",`Il telefono non raggiunge il server. Numeri del ${quando(R.letto)}.`];else if(arr>VECCHIO)t=["DATI VECCHI: il PC non invia da "+ore(arr),`PC spento o senza internet. I numeri qui sotto sono del ${quando(R.letto)}, non di adesso. Gli SL restano su OKX: controlla dall'app OKX.`];else if(!R.motore||let_>VECCHIO)t=["IL MOTORE NON RISPONDE",`Il PC è acceso, ma il motore non si legge. I numeri sono del ${quando(R.letto)}.`];else if(cic>VECCHIO)t=["IL MOTORE È FERMO",`L'ultimo giro del motore è del ${quando(D.ciclo)}.`];
+w.hidden=!t;if(t)w.replaceChildren(el("b",t[0]),el("span",t[1]));$("#tutto").classList.toggle("old",!!t);$("#agg").textContent="Aggiornato "+quando(R.letto);
+const A=$("#avvisi");A.hidden=!D.avvisi.length;A.replaceChildren(el("h2","Avvisi"),...D.avvisi.map(x=>el("p",x)));
+const T=D.saldo-D.iniziale;$("#saldo").textContent=nf(D.saldo)+" $";$("#var").replaceChildren(el("span",`${sg(T)} $ (${sg(T/D.iniziale*100)}%)`,co(T)),el("span"," da partenza, ","q"),el("span",sg(D.oggi)+" $",co(D.oggi)),el("span"," oggi","q"));grafico();blocco("#buy","BUY");blocco("#sell","SELL");
+$("#conto").replaceChildren(dato("Margine usato",nf(D.margine)+" $","leva "+D.leva),dato("Margine libero",nf(D.libero)+" $"),dato("Valore posizioni",nf(D.esposizione)+" volte","il conto, tetto "+nf(D.tetto,0)),dato("SL su OKX",`${D.n_pos-D.senza_sl} su ${D.n_pos}`,D.senza_sl?"mancano "+D.senza_sl:"tutte protette"),dato("Commissioni",nf(D.commissioni)+" $"),dato("Fermata totale","a "+nf(D.soglia,0)+" $","con il PC acceso"),...D.strategie.map(s=>dato(s.nome,sg(s.risultato)+" $",s.posizioni+" posizioni")));
+$("#menu").replaceChildren(...["BUY","SELL","Chiuse","Eventi"].map(x=>{const b=el("button",x);b.setAttribute("aria-pressed",x==vista);b.onclick=()=>{vista=x;mostra()};return b}));corpo()}
+leggi();setInterval(()=>{if(!document.hidden&&get()&&$("#porta").hidden)leggi()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&get())leggi()});
+</script></body></html>
